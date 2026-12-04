@@ -1,72 +1,236 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KeywordX | NLP Keyword Extractor</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="description" content="KeywordX is an NLP-powered keyword extraction and text analytics tool built with Python and Flask. Extract keywords, analyze relevance scores and visualize text insights.">
+
+    <title>KeywordX | AI-Powered Keyword Extraction & Text Analytics</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
+    <!-- NAVBAR -->
     <header class="navbar">
-        <div class="logo">Keyword<span>X</span></div>
-        <span class="tagline">Intelligent Keyword Extraction</span>
+        <div class="brand">
+            <div class="logo">K<span>X</span></div>
+            <div>
+                <h2>KeywordX</h2>
+                <p>Intelligent Text Analytics</p>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <span class="status-dot"></span>
+            <span>NLP Engine</span>
+        </div>
     </header>
+
 
     <main class="container">
 
+        <!-- HERO -->
         <section class="hero">
             <span class="eyebrow">NATURAL LANGUAGE PROCESSING</span>
-            <h1>Discover the <span>important words.</span></h1>
-            <p>Extract meaningful keywords and phrases from your text using NLP.</p>
+
+            <h1>Turn your text into <span>insights.</span></h1>
+
+            <p>
+                Extract meaningful keywords, discover important phrases
+                and visualize your text with intelligent analytics.
+            </p>
         </section>
 
+
+        <!-- INPUT WORKSPACE -->
         <section class="workspace">
 
-            <div class="input-section">
-                <div class="section-heading">
-                    <h2>Your Content</h2>
-                    <button id="sampleBtn" class="text-button">Load sample</button>
+            <div class="section-heading">
+                <div>
+                    <h2>Content Analyzer</h2>
+                    <p>Enter your text to begin keyword extraction.</p>
                 </div>
 
-                <textarea id="inputText"
-                    placeholder="Paste your article or paragraph here..."></textarea>
+                <button id="sampleBtn" class="text-button">
+                    Load sample ↗
+                </button>
+            </div>
 
-                <div class="input-footer">
+            <textarea
+                id="inputText"
+                placeholder="Paste your article, blog, research paper or any text here..."
+            ></textarea>
+
+            <div class="input-footer">
+
+                <div class="input-info">
                     <span id="charCount">0 characters</span>
-
-                    <div class="actions">
-                        <button id="clearBtn" class="secondary-btn">Clear</button>
-                        <button id="extractBtn" class="primary-btn">
-                            Extract Keywords →
-                        </button>
-                    </div>
+                    <span id="wordCountInput">0 words</span>
                 </div>
+
+                <div class="actions">
+                    <button id="clearBtn" class="secondary-btn">
+                        Clear
+                    </button>
+
+                    <button id="extractBtn" class="primary-btn">
+                        <span>Analyze Text</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
             </div>
 
             <div id="errorMessage" class="error-message"></div>
 
-            <section id="resultsSection" class="results-section hidden">
-                <div class="results-heading">
+        </section>
+
+
+        <!-- ANALYTICS DASHBOARD -->
+        <section id="dashboard" class="dashboard hidden">
+
+            <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">ANALYSIS REPORT</span>
+                    <h2>Text Analytics Overview</h2>
+                    <p>Your content analysis and keyword insights.</p>
+                </div>
+
+                <span class="analysis-badge">
+                    Analysis Complete
+                </span>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">Aa</div>
+                    <p>Total Characters</p>
+                    <h3 id="totalCharacters">0</h3>
+                    <span>Input length</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">W</div>
+                    <p>Total Words</p>
+                    <h3 id="totalWords">0</h3>
+                    <span>Words analyzed</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">S</div>
+                    <p>Total Sentences</p>
+                    <h3 id="totalSentences">0</h3>
+                    <span>Text structure</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">#</div>
+                    <p>Keywords Found</p>
+                    <h3 id="totalKeywords">0</h3>
+                    <span>Extracted terms</span>
+                </div>
+
+            </div>
+
+
+            <!-- KEYWORD RESULTS -->
+            <div class="panel keyword-panel">
+
+                <div class="panel-heading">
                     <div>
-                        <h2>Extracted Keywords</h2>
-                        <p>Your text analysis results</p>
+                        <h3>Extracted Keywords</h3>
+                        <p>Ranked by calculated relevance score</p>
                     </div>
-                    <span id="keywordCount" class="count-badge">0 Keywords</span>
+
+                    <span class="count-badge" id="keywordCount">
+                        0 Keywords
+                    </span>
                 </div>
 
                 <div id="keywordResults" class="keyword-list"></div>
-            </section>
+
+            </div>
+
+
+            <!-- CHARTS -->
+            <div class="charts-grid">
+
+                <!-- BAR CHART -->
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Keyword Relevance</h3>
+                            <p>Score comparison across keywords</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+
+                <!-- DOUGHNUT CHART -->
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Keyword Distribution</h3>
+                            <p>Relative contribution of keyword scores</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container doughnut-container">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- WORD CLOUD -->
+            <div class="panel wordcloud-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Keyword Word Cloud</h3>
+                        <p>Visual representation of extracted keywords</p>
+                    </div>
+                </div>
+
+                <div id="wordCloud" class="word-cloud"></div>
+
+            </div>
 
         </section>
 
-        <footer>
-            KeywordX · Built with Python, Flask and NLP
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-logo">Keyword<span>X</span></div>
+
+            <p>
+                Turning unstructured text into meaningful insights.
+            </p>
+
+            <span>Built with Python · Flask · NLP · JavaScript</span>
         </footer>
 
     </main>
 
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
 </body>
 </html>
