@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeywordX | NLP Keyword Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Keyword<span>X</span></div>
+        <span class="tagline">Intelligent Keyword Extraction</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">NATURAL LANGUAGE PROCESSING</span>
+            <h1>Discover the <span>important words.</span></h1>
+            <p>Extract meaningful keywords and phrases from your text using NLP.</p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="input-section">
+                <div class="section-heading">
+                    <h2>Your Content</h2>
+                    <button id="sampleBtn" class="text-button">Load sample</button>
+                </div>
+
+                <textarea id="inputText"
+                    placeholder="Paste your article or paragraph here..."></textarea>
+
+                <div class="input-footer">
+                    <span id="charCount">0 characters</span>
+
+                    <div class="actions">
+                        <button id="clearBtn" class="secondary-btn">Clear</button>
+                        <button id="extractBtn" class="primary-btn">
+                            Extract Keywords →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-heading">
+                    <div>
+                        <h2>Extracted Keywords</h2>
+                        <p>Your text analysis results</p>
+                    </div>
+                    <span id="keywordCount" class="count-badge">0 Keywords</span>
+                </div>
+
+                <div id="keywordResults" class="keyword-list"></div>
+            </section>
+
+        </section>
+
+        <footer>
+            KeywordX · Built with Python, Flask and NLP
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
